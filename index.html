@@ -483,14 +483,18 @@
         const capacity = Math.ceil(3100000 * scale) + 50000;
         const W = createWriter(capacity, rng);
 
-        // 5 distinct luxury florist themes (theme 0 = signature pastel pink classic; 1..4 = fresh randomized styles on reset!)
-        const theme = (themeIdx || 0) % 5;
+        // 9 distinct luxury florist themes (including Sapphire Blue, Velvet Red, Emerald Mint, Royal Violet!)
+        const theme = (themeIdx || 0) % 9;
         const coneThemes = [
-          { base: [0.88, 0.44, 0.65], rim: [0.99, 0.74, 0.86], collar: [0.92, 0.54, 0.74], rib: [0.98, 0.96, 0.93] }, // Classic Pastel Pink
-          { base: [0.76, 0.56, 0.84], rim: [0.94, 0.82, 0.98], collar: [0.82, 0.64, 0.90], rib: [0.99, 0.97, 0.95] }, // Parisian Lilac Mist
-          { base: [0.92, 0.56, 0.54], rim: [1.00, 0.80, 0.76], collar: [0.96, 0.66, 0.62], rib: [0.99, 0.95, 0.88] }, // Warm Peach Blush
-          { base: [0.84, 0.36, 0.56], rim: [0.98, 0.68, 0.82], collar: [0.90, 0.48, 0.68], rib: [0.98, 0.96, 0.94] }, // Royal Rose Berry
-          { base: [0.86, 0.52, 0.68], rim: [0.99, 0.78, 0.88], collar: [0.92, 0.62, 0.78], rib: [0.99, 0.97, 0.92] }, // Spring Meadow Pink
+          { base: [0.88, 0.44, 0.65], rim: [0.99, 0.74, 0.86], collar: [0.92, 0.54, 0.74], rib: [0.98, 0.96, 0.93] }, // 0: Classic Pastel Pink
+          { base: [0.76, 0.56, 0.84], rim: [0.94, 0.82, 0.98], collar: [0.82, 0.64, 0.90], rib: [0.99, 0.97, 0.95] }, // 1: Parisian Lilac Mist
+          { base: [0.92, 0.56, 0.54], rim: [1.00, 0.80, 0.76], collar: [0.96, 0.66, 0.62], rib: [0.99, 0.95, 0.88] }, // 2: Warm Peach Blush
+          { base: [0.84, 0.36, 0.56], rim: [0.98, 0.68, 0.82], collar: [0.90, 0.48, 0.68], rib: [0.98, 0.96, 0.94] }, // 3: Royal Rose Berry
+          { base: [0.86, 0.52, 0.68], rim: [0.99, 0.78, 0.88], collar: [0.92, 0.62, 0.78], rib: [0.99, 0.97, 0.92] }, // 4: Spring Meadow Pink
+          { base: [0.30, 0.54, 0.88], rim: [0.72, 0.88, 1.00], collar: [0.44, 0.68, 0.96], rib: [0.97, 0.99, 1.00] }, // 5: Sapphire Ocean Blue
+          { base: [0.68, 0.13, 0.22], rim: [0.96, 0.44, 0.52], collar: [0.80, 0.20, 0.30], rib: [1.00, 0.93, 0.78] }, // 6: Velvet Crimson Red
+          { base: [0.34, 0.74, 0.66], rim: [0.76, 0.96, 0.90], collar: [0.46, 0.84, 0.76], rib: [1.00, 0.98, 0.92] }, // 7: Emerald Mint & Ivory
+          { base: [0.46, 0.28, 0.76], rim: [0.80, 0.66, 0.99], collar: [0.58, 0.40, 0.88], rib: [1.00, 0.92, 0.66] }, // 8: Royal Violet & Gold
         ];
         const ctPal = coneThemes[theme];
 
@@ -1257,24 +1261,35 @@
         const PAL_SOFT_PINK   = [[0.46, 0.12, 0.22], [0.96, 0.54, 0.68], [1.00, 0.90, 0.95]];
         const PAL_PEACH_BLUSH = [[0.48, 0.14, 0.14], [0.97, 0.54, 0.44], [1.00, 0.90, 0.82]];
         const PAL_CRIMSON_VEL = [[0.24, 0.01, 0.06], [0.76, 0.06, 0.18], [0.98, 0.44, 0.54]];
+        const PAL_SCARLET_RED = [[0.34, 0.02, 0.04], [0.92, 0.09, 0.14], [1.00, 0.52, 0.50]];
         const PAL_IVORY_ROSE  = [[0.46, 0.40, 0.32], [0.94, 0.89, 0.82], [1.00, 0.99, 0.96]];
+        const PAL_BLUE_ROSE   = [[0.06, 0.16, 0.46], [0.22, 0.54, 0.96], [0.78, 0.92, 1.00]];
+        const PAL_VIOLET_ROSE = [[0.22, 0.06, 0.42], [0.64, 0.32, 0.94], [0.92, 0.80, 1.00]];
 
         const PAL_TULIP_GOLD_BLUSH = [[0.82, 0.52, 0.14], [1.00, 0.88, 0.34], [1.00, 0.54, 0.72]];
         const PAL_TULIP_CORAL      = [[0.66, 0.12, 0.26], [0.98, 0.40, 0.56], [1.00, 0.88, 0.94]];
         const PAL_TULIP_IVORY      = [[0.78, 0.52, 0.64], [1.00, 0.92, 0.96], [1.00, 0.68, 0.85]];
         const PAL_TULIP_VIOLET     = [[0.36, 0.12, 0.52], [0.72, 0.40, 0.96], [0.96, 0.84, 1.00]];
+        const PAL_TULIP_BLUE       = [[0.10, 0.26, 0.62], [0.34, 0.68, 1.00], [0.86, 0.96, 1.00]];
+        const PAL_TULIP_RED        = [[0.42, 0.02, 0.08], [0.92, 0.10, 0.18], [1.00, 0.58, 0.56]];
 
         const PAL_HYD_SKY      = [[0.98, 0.96, 0.86], [0.54, 0.76, 1.00], [0.74, 0.66, 1.00]];
+        const PAL_HYD_OCEAN    = [[0.94, 0.98, 1.00], [0.22, 0.54, 0.98], [0.56, 0.84, 1.00]];
         const PAL_HYD_LAVENDER = [[0.99, 0.95, 0.92], [0.72, 0.60, 0.99], [0.92, 0.72, 0.99]];
         const PAL_HYD_BLUSH    = [[0.99, 0.97, 0.90], [0.98, 0.74, 0.86], [1.00, 0.88, 0.94]];
+        const PAL_HYD_MINT     = [[0.98, 1.00, 0.92], [0.38, 0.86, 0.76], [0.74, 0.96, 0.90]];
 
         const PAL_PEONY_PEARL = [[0.72, 0.38, 0.50], [0.99, 0.90, 0.93], [1.00, 0.99, 1.00]];
         const PAL_PEONY_CORAL = [[0.56, 0.12, 0.24], [0.98, 0.54, 0.62], [1.00, 0.86, 0.90]];
         const PAL_PEONY_BERRY = [[0.42, 0.04, 0.18], [0.90, 0.22, 0.50], [1.00, 0.72, 0.85]];
+        const PAL_PEONY_RED   = [[0.34, 0.02, 0.06], [0.88, 0.10, 0.20], [1.00, 0.56, 0.60]];
+        const PAL_PEONY_ICE   = [[0.24, 0.44, 0.76], [0.68, 0.86, 1.00], [0.96, 0.99, 1.00]];
 
         const PAL_DAISY_WHITE   = [[0.68, 0.38, 0.02], [1.00, 0.84, 0.16], [0.95, 0.93, 0.88], [1.00, 0.99, 0.99]];
         const PAL_DAISY_APRICOT = [[0.50, 0.18, 0.04], [0.98, 0.70, 0.14], [0.99, 0.62, 0.34], [1.00, 0.90, 0.64]];
         const PAL_DAISY_ROSE    = [[0.56, 0.32, 0.04], [1.00, 0.82, 0.20], [0.96, 0.42, 0.66], [1.00, 0.82, 0.90]];
+        const PAL_DAISY_BLUE    = [[0.66, 0.46, 0.06], [1.00, 0.88, 0.28], [0.46, 0.74, 1.00], [0.88, 0.96, 1.00]];
+        const PAL_DAISY_RED     = [[0.48, 0.26, 0.02], [1.00, 0.80, 0.14], [0.92, 0.16, 0.24], [1.00, 0.62, 0.64]];
 
         const pick = (arr) => arr[Math.floor(rng.rand() * arr.length)];
         const azShift = theme === 0 ? 0.0 : rng.rand() * 360.0;
@@ -1330,11 +1345,55 @@
             highPool: ["lily", "tulip", "peony", "rose", "hydrangea", "daisy"],
             midPool:  ["rose", "hydrangea", "peony", "tulip", "daisy", "lily"],
             lowPool:  ["daisy", "rose", "tulip", "hydrangea"],
-            rosePals: [PAL_DEEP_PINK, PAL_YELLOW_GOLD, PAL_SOFT_PINK, PAL_PEACH_BLUSH, PAL_CRIMSON_VEL, PAL_IVORY_ROSE],
-            tulipPals:[PAL_TULIP_GOLD_BLUSH, PAL_TULIP_CORAL, PAL_TULIP_IVORY, PAL_TULIP_VIOLET],
-            hydPals:  [PAL_HYD_SKY, PAL_HYD_LAVENDER, PAL_HYD_BLUSH],
-            peonyPals:[PAL_PEONY_PEARL, PAL_PEONY_CORAL, PAL_PEONY_BERRY],
-            daisyPals:[PAL_DAISY_WHITE, PAL_DAISY_APRICOT, PAL_DAISY_ROSE],
+            rosePals: [PAL_DEEP_PINK, PAL_YELLOW_GOLD, PAL_SOFT_PINK, PAL_PEACH_BLUSH, PAL_CRIMSON_VEL, PAL_IVORY_ROSE, PAL_BLUE_ROSE],
+            tulipPals:[PAL_TULIP_GOLD_BLUSH, PAL_TULIP_CORAL, PAL_TULIP_IVORY, PAL_TULIP_VIOLET, PAL_TULIP_BLUE, PAL_TULIP_RED],
+            hydPals:  [PAL_HYD_SKY, PAL_HYD_LAVENDER, PAL_HYD_BLUSH, PAL_HYD_OCEAN, PAL_HYD_MINT],
+            peonyPals:[PAL_PEONY_PEARL, PAL_PEONY_CORAL, PAL_PEONY_BERRY, PAL_PEONY_ICE],
+            daisyPals:[PAL_DAISY_WHITE, PAL_DAISY_APRICOT, PAL_DAISY_ROSE, PAL_DAISY_BLUE],
+          },
+          // 5: Sapphire Ocean Blue & Ivory (Chủ đề Xanh Dương!)
+          {
+            highPool: ["tulip", "hydrangea", "rose", "peony", "tulip"],
+            midPool:  ["hydrangea", "rose", "peony", "hydrangea", "tulip"],
+            lowPool:  ["daisy", "rose", "daisy", "hydrangea"],
+            rosePals: [PAL_BLUE_ROSE, PAL_BLUE_ROSE, PAL_IVORY_ROSE],
+            tulipPals:[PAL_TULIP_BLUE, PAL_TULIP_BLUE, PAL_TULIP_IVORY],
+            hydPals:  [PAL_HYD_OCEAN, PAL_HYD_SKY, PAL_HYD_OCEAN],
+            peonyPals:[PAL_PEONY_ICE, PAL_PEONY_PEARL],
+            daisyPals:[PAL_DAISY_BLUE, PAL_DAISY_WHITE],
+          },
+          // 6: Velvet Crimson Red & Champagne Gold (Chủ đề Đỏ Nhung!)
+          {
+            highPool: ["rose", "tulip", "lily", "peony", "rose"],
+            midPool:  ["rose", "peony", "rose", "tulip", "daisy"],
+            lowPool:  ["rose", "daisy", "rose", "tulip"],
+            rosePals: [PAL_SCARLET_RED, PAL_CRIMSON_VEL, PAL_SCARLET_RED, PAL_IVORY_ROSE, PAL_YELLOW_GOLD],
+            tulipPals:[PAL_TULIP_RED, PAL_TULIP_RED, PAL_TULIP_CORAL],
+            hydPals:  [PAL_HYD_BLUSH],
+            peonyPals:[PAL_PEONY_RED, PAL_PEONY_BERRY, PAL_PEONY_PEARL],
+            daisyPals:[PAL_DAISY_RED, PAL_DAISY_WHITE],
+          },
+          // 7: Emerald Mint & Champagne Ivory (Chủ đề Xanh Ngọc Bích!)
+          {
+            highPool: ["tulip", "peony", "hydrangea", "rose", "daisy"],
+            midPool:  ["hydrangea", "rose", "peony", "tulip", "hydrangea"],
+            lowPool:  ["daisy", "rose", "daisy", "hydrangea"],
+            rosePals: [PAL_IVORY_ROSE, PAL_YELLOW_GOLD, PAL_IVORY_ROSE],
+            tulipPals:[PAL_TULIP_IVORY, PAL_TULIP_GOLD_BLUSH],
+            hydPals:  [PAL_HYD_MINT, PAL_HYD_MINT, PAL_HYD_SKY],
+            peonyPals:[PAL_PEONY_PEARL, PAL_PEONY_ICE],
+            daisyPals:[PAL_DAISY_WHITE, PAL_DAISY_WHITE, PAL_DAISY_APRICOT],
+          },
+          // 8: Royal Violet & Gold (Chủ đề Tím Hoàng Gia & Vàng Kim!)
+          {
+            highPool: ["tulip", "rose", "peony", "hydrangea", "lily"],
+            midPool:  ["rose", "hydrangea", "tulip", "peony", "rose"],
+            lowPool:  ["daisy", "rose", "hydrangea", "daisy"],
+            rosePals: [PAL_VIOLET_ROSE, PAL_VIOLET_ROSE, PAL_YELLOW_GOLD, PAL_IVORY_ROSE],
+            tulipPals:[PAL_TULIP_VIOLET, PAL_TULIP_VIOLET, PAL_TULIP_GOLD_BLUSH],
+            hydPals:  [PAL_HYD_LAVENDER, PAL_HYD_SKY],
+            peonyPals:[PAL_PEONY_BERRY, PAL_PEONY_PEARL],
+            daisyPals:[PAL_DAISY_WHITE, PAL_DAISY_ROSE],
           },
         ];
         const cfg = themeConfigs[theme];
@@ -3234,11 +3293,12 @@
     let bouquetThemeCounter = 0;
     let isGenerating = false;
 
+    const RESET_THEME_ORDER = [5, 6, 7, 8, 1, 2, 3, 4, 0];
     function replayBloom() {
       if (isGenerating) return;
       isGenerating = true;
+      const nextTheme = RESET_THEME_ORDER[bouquetThemeCounter % RESET_THEME_ORDER.length];
       bouquetThemeCounter++;
-      const nextTheme = 1 + ((bouquetThemeCounter - 1) % 4);
       const nextSeed = (Math.floor(Math.random() * 0x7FFFFFFF) ^ (bouquetThemeCounter * 2654435761)) >>> 0;
       loader.classList.remove("hidden");
       worker.postMessage({ scale: lodScale, seed: nextSeed, themeIdx: nextTheme, isReset: true });
